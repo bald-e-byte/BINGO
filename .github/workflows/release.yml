@@ -15,6 +15,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Generate App Icons
+        run: |
+          curl -sL "https://raw.githubusercontent.com/bald-e-byte/BINGO/refs/heads/main/bingo.jpg" -o icon_src.jpg
+          for pair in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+            dir="app/src/main/res/mipmap-${pair%%:*}"
+            size="${pair##*:}"
+            mkdir -p "$dir"
+            convert icon_src.jpg -resize "${size}x${size}" "$dir/ic_launcher.png"
+          done
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
